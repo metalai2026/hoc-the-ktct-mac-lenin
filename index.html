@@ -178,13 +178,14 @@ footer{color:var(--muted);text-align:center;line-height:1.7;padding:10px 20px 36
   <section class="panel" id="panel-test">
     <div class="card-box">
       <h2>Kiểm tra</h2>
-      <p class="muted">Làm bài theo số câu anh chọn, nộp bài để xem điểm và rà lại câu sai.</p>
+      <p class="muted">Bấm vào đáp án là biết đúng/sai ngay; nếu sai, đáp án đúng hiện ngay bên dưới câu đó. Làm xong anh nộp bài để xem điểm tổng.</p>
       <div class="actions" style="justify-content:flex-start;margin:18px 0">
         <select id="testSize" class="btn" aria-label="Số câu kiểm tra">
           <option value="10">10 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="45" selected>45 câu</option>
         </select>
         <button class="btn primary" id="testStart">Tạo đề kiểm tra</button>
         <span class="muted" id="testTimer"></span>
+        <span class="muted" id="testProgress"></span>
       </div>
       <div id="testBody"></div>
       <div class="feedback" id="testResult"></div>
@@ -586,12 +587,39 @@ function startTest(){
     $("#testTimer").textContent=`Thời gian: ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
   },500);
   $("#testResult").className="feedback";
+  $("#testProgress").textContent=`Đã trả lời 0/${testCards.length} câu`;
   $("#testBody").innerHTML=testCards.map((card,i)=>`
     <div class="test-q" data-card="${card.id}">
       <h3>Câu ${i+1}. ${esc(card.front)}</h3>
       ${optionsFor(card).map(opt=>`<label data-opt="${opt.id}"><input type="radio" name="q${i}" value="${opt.id}"><span>${esc(opt.back)}</span></label>`).join("")}
+      <div class="feedback test-feedback" aria-live="polite"></div>
     </div>`).join("");
+  $$("#testBody .test-q").forEach((box,i)=>{
+    box.querySelectorAll("input").forEach(input=>{
+      input.addEventListener("change",()=>revealTestAnswer(box,testCards[i],input));
+    });
+  });
   $("#testSubmit").disabled=false;
+}
+function revealTestAnswer(box,card,chosen){
+  if(box.dataset.answered) return;
+  box.dataset.answered="1";
+  const ok = chosen && chosen.value===card.id;
+  known[card.id]=Boolean(ok);
+  box.querySelectorAll("label").forEach(label=>{
+    if(label.dataset.opt===card.id) label.classList.add("is-correct");
+    else if(chosen && label.dataset.opt===chosen.value) label.classList.add("is-wrong");
+  });
+  box.querySelectorAll("input").forEach(x=>x.disabled=true);
+  const fb=box.querySelector(".test-feedback");
+  fb.className="feedback test-feedback show "+(ok?"ok":"no");
+  fb.textContent = ok
+    ? "Đúng rồi anh."
+    : (chosen ? `Chưa đúng anh. Đáp án đúng: ${card.back}` : `Anh chưa chọn đáp án. Đáp án đúng: ${card.back}`);
+  saveKnown(); renderLibrary();
+  const answered=$$("#testBody .test-q[data-answered]").length;
+  const correct=testCards.filter(c=>known[c.id] && $$("#testBody .test-q").some((b,i)=>testCards[i]===c && b.dataset.answered)).length;
+  $("#testProgress").textContent=`Đã trả lời ${answered}/${testCards.length} câu · Đúng ${correct} câu`;
 }
 $("#testStart").onclick=startTest;
 $("#testSubmit").onclick=()=>{
@@ -600,13 +628,8 @@ $("#testSubmit").onclick=()=>{
   $$(".test-q").forEach((box,i)=>{
     const card=testCards[i];
     const chosen=box.querySelector("input:checked");
-    if(chosen && chosen.value===card.id){score++; known[card.id]=true;}
-    else known[card.id]=false;
-    box.querySelectorAll("label").forEach(label=>{
-      if(label.dataset.opt===card.id) label.classList.add("is-correct");
-      else if(chosen && label.dataset.opt===chosen.value) label.classList.add("is-wrong");
-    });
-    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    if(!box.dataset.answered) revealTestAnswer(box,card,chosen);
+    if(chosen && chosen.value===card.id) score++;
   });
   saveKnown(); renderLibrary();
   const pct=Math.round(score/testCards.length*100);

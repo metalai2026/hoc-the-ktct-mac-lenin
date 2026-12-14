@@ -6,7 +6,7 @@ Website học bằng thẻ ghi nhớ miễn phí, chạy hoàn toàn bằng mộ
 
 - **Thẻ ghi nhớ:** lật thẻ, trộn thẻ, đánh dấu đã thuộc / chưa thuộc, dùng phím Space và phím mũi tên.
 - **Học:** trắc nghiệm từng câu, chấm ngay, gom câu sai để ôn lại.
-- **Kiểm tra:** tạo đề 10, 20, 30 hoặc tối đa 45 câu, bấm giờ, nộp bài xem điểm và đáp án.
+- **Kiểm tra:** tạo đề 10, 20, 30 hoặc tối đa 45 câu, bấm giờ; chọn đáp án là biết đúng/sai ngay, nếu sai đáp án đúng hiện ngay bên dưới câu đó; nộp bài xem điểm tổng.
 - **Ghép cặp:** ghép khái niệm với định nghĩa, tính thời gian và số lượt chọn.
 - **Danh sách thẻ:** tìm kiếm, lọc theo chủ đề, bấm vào thẻ để học ngay.
 - **Thêm thẻ của anh:** thêm từng thẻ hoặc nhập nhiều thẻ theo mẫu `Mặt trước | Mặt sau`, tải bộ thẻ JSON. Thẻ tự thêm và tiến độ được lưu trên trình duyệt.
