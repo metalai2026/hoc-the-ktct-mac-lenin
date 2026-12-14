@@ -178,7 +178,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;padding:10px 20px 36
   <section class="panel" id="panel-test">
     <div class="card-box">
       <h2>Kiểm tra</h2>
-      <p class="muted">Mỗi lần bấm vào Kiểm tra, hệ thống tự trộn một đề mới và loại toàn bộ câu của đề ngay trước đó để tránh lặp lại. Bấm vào đáp án là biết đúng/sai ngay; nếu sai, đáp án đúng hiện ngay bên dưới câu đó.</p>
+      <p class="muted">Mỗi câu giữ nguyên một cụm cố định gồm câu hỏi và 4 đáp án A/B/C/D, không trộn đáp án. Mỗi lần bấm vào Kiểm tra, hệ thống chỉ trộn lại thứ tự câu hỏi và loại toàn bộ câu của đề ngay trước đó để tránh lặp lại.</p>
       <div class="actions" style="justify-content:flex-start;margin:18px 0">
         <select id="testSize" class="btn" aria-label="Số câu kiểm tra">
           <option value="10">10 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="45" selected>45 câu</option>
@@ -515,12 +515,40 @@ function renderLibrary(){
   });
 }
 
+/* Mỗi câu là một cụm cố định gồm câu hỏi + 4 đáp án A/B/C/D.
+   Cụm này không đổi giữa các lần làm bài; chỉ thứ tự câu hỏi được trộn. */
+const fixedOptionsCache = new Map();
+function seededRandom(seedText){
+  let h = 2166136261;
+  for(let i=0;i<seedText.length;i++){ h ^= seedText.charCodeAt(i); h = Math.imul(h,16777619); }
+  return function(){
+    h += 0x6D2B79F5;
+    let t = h;
+    t = Math.imul(t ^ (t>>>15), t | 1);
+    t ^= t + Math.imul(t ^ (t>>>7), t | 61);
+    return ((t ^ (t>>>14))>>>0) / 4294967296;
+  };
+}
 function optionsFor(card){
-  const same = cards.filter(c=>c.id!==card.id && c.chapter===card.chapter);
+  const cacheKey = card.front + "||" + card.back;
+  if(fixedOptionsCache.has(cacheKey)) return fixedOptionsCache.get(cacheKey);
+  const rand = seededRandom(cacheKey);
+  const seededShuffle = a => {
+    a=[...a];
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(rand()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  };
+  const sameChapter = cards
+    .filter(c=>c.id!==card.id && c.chapter===card.chapter)
+    .sort((a,b)=>Math.abs(a.back.length-card.back.length)-Math.abs(b.back.length-card.back.length))
+    .slice(0,12);
   const rest = cards.filter(c=>c.id!==card.id && c.chapter!==card.chapter);
-  const wrong = sample(same,3);
-  if(wrong.length<3) wrong.push(...sample(rest,3-wrong.length));
-  return shuffle([card,...wrong]);
+  const wrong = seededShuffle(sameChapter).slice(0,3);
+  if(wrong.length<3) wrong.push(...seededShuffle(rest).slice(0,3-wrong.length));
+  const options = [...wrong];
+  options.splice(Math.floor(rand()*4),0,card);
+  fixedOptionsCache.set(cacheKey,options);
+  return options;
 }
 
 /* Learn mode */
@@ -551,8 +579,8 @@ function nextLearn(){
   $("#learnCounter").textContent = `Câu ${learnDone+1} / ${learnTotal} · ${learnCurrent.chapter}`;
   $("#learnScore").textContent = `Đúng ${learnCorrect}`;
   $("#learnProgress").style.width = (learnDone/learnTotal*100)+"%";
-  $("#learnOptions").innerHTML = optionsFor(learnCurrent).map(c=>
-    `<button class="option" data-id="${c.id}">${esc(c.back)}</button>`).join("");
+  $("#learnOptions").innerHTML = optionsFor(learnCurrent).map((c,idx)=>
+    `<button class="option" data-id="${c.id}"><b>${"ABCD"[idx]}.</b> ${esc(c.back)}</button>`).join("");
   $$("#learnOptions .option").forEach(btn=>btn.onclick=()=>{
     if(learnAnswered) return; learnAnswered=true; learnDone++;
     const ok = btn.dataset.id===learnCurrent.id;
@@ -602,7 +630,7 @@ function startTest(){
   $("#testBody").innerHTML=testCards.map((card,i)=>`
     <div class="test-q" data-card="${card.id}">
       <h3>Câu ${i+1}. ${esc(card.front)}</h3>
-      ${optionsFor(card).map(opt=>`<label data-opt="${opt.id}"><input type="radio" name="q${i}" value="${opt.id}"><span>${esc(opt.back)}</span></label>`).join("")}
+      ${optionsFor(card).map((opt,idx)=>`<label data-opt="${opt.id}"><input type="radio" name="q${i}" value="${opt.id}"><span><b>${"ABCD"[idx]}.</b> ${esc(opt.back)}</span></label>`).join("")}
       <div class="feedback test-feedback" aria-live="polite"></div>
     </div>`).join("");
   $$("#testBody .test-q").forEach((box,i)=>{
