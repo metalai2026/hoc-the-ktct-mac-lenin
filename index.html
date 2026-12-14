@@ -178,12 +178,12 @@ footer{color:var(--muted);text-align:center;line-height:1.7;padding:10px 20px 36
   <section class="panel" id="panel-test">
     <div class="card-box">
       <h2>Kiểm tra</h2>
-      <p class="muted">Bấm vào đáp án là biết đúng/sai ngay; nếu sai, đáp án đúng hiện ngay bên dưới câu đó. Làm xong anh nộp bài để xem điểm tổng.</p>
+      <p class="muted">Mỗi lần bấm vào Kiểm tra, hệ thống tự trộn một đề mới và loại toàn bộ câu của đề ngay trước đó để tránh lặp lại. Bấm vào đáp án là biết đúng/sai ngay; nếu sai, đáp án đúng hiện ngay bên dưới câu đó.</p>
       <div class="actions" style="justify-content:flex-start;margin:18px 0">
         <select id="testSize" class="btn" aria-label="Số câu kiểm tra">
           <option value="10">10 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="45" selected>45 câu</option>
         </select>
-        <button class="btn primary" id="testStart">Tạo đề kiểm tra</button>
+        <button class="btn primary" id="testStart">Trộn đề mới</button>
         <span class="muted" id="testTimer"></span>
         <span class="muted" id="testProgress"></span>
       </div>
@@ -579,7 +579,18 @@ $("#learnNext").onclick=nextLearn;
 let testCards=[], testStartTime=0, testTimerId=null;
 function startTest(){
   const n = Math.min(Number($("#testSize").value), cards.length);
-  testCards = sample(filtered.length>=n?filtered:cards,n);
+  const pool = filtered.length>=n ? filtered : cards;
+  let previousIds;
+  try{ previousIds = new Set(JSON.parse(localStorage.getItem("hocTheLastTestIdsV1") || "[]")); }
+  catch(e){ previousIds = new Set(); }
+  if(testCards.length) previousIds = new Set(testCards.map(c=>c.id));
+  const freshCards = pool.filter(c=>!previousIds.has(c.id));
+  const repeatCards = pool.filter(c=>previousIds.has(c.id));
+  testCards = shuffle(
+    sample(freshCards, Math.min(n,freshCards.length))
+      .concat(sample(repeatCards, Math.max(0,n-freshCards.length)))
+  );
+  localStorage.setItem("hocTheLastTestIdsV1", JSON.stringify(testCards.map(c=>c.id)));
   testStartTime = Date.now();
   clearInterval(testTimerId);
   testTimerId=setInterval(()=>{
@@ -704,7 +715,7 @@ $("#exportBtn").onclick=()=>{
 };
 $("#resetBtn").onclick=()=>{
   if(!confirm("Xóa toàn bộ thẻ anh tự thêm và tiến độ đã thuộc trên trình duyệt này?")) return;
-  customCards=[]; known={}; localStorage.removeItem("hocTheCustomV1"); localStorage.removeItem("hocTheKnownV1");
+  customCards=[]; known={}; testCards=[]; localStorage.removeItem("hocTheCustomV1"); localStorage.removeItem("hocTheKnownV1"); localStorage.removeItem("hocTheLastTestIdsV1");
   buildCards(); alert("Đã xóa xong.");
 };
 
@@ -713,7 +724,11 @@ function switchMode(mode){
   $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.mode===mode));
   $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+mode));
 }
-$$(".tab").forEach(t=>t.onclick=()=>switchMode(t.dataset.mode));
+$$(".tab").forEach(t=>t.onclick=()=>{
+  switchMode(t.dataset.mode);
+  if(t.dataset.mode==="test") startTest();
+});
+$("#testSize").addEventListener("change",startTest);
 
 buildCards();
 </script>
