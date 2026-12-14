@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học Thẻ — Kinh tế chính trị Mác–Lênin</title>
+<meta name="description" content="Website học bằng thẻ ghi nhớ miễn phí: lật thẻ, học trắc nghiệm, kiểm tra, ghép cặp và tự thêm thẻ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4255ff; --blue-dark:#2e3cd6; --ink:#1b1f3b; --muted:#646a8a;
+  --bg:#f4f6ff; --card:#fff; --line:#dfe3f5; --green:#0e9f6e; --red:#e5484d;
+  --amber:#f5a623; --radius:20px; --shadow:0 18px 45px rgba(43,52,140,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 8px 20px rgba(66,85,255,.35)}
+.brand{font-weight:900;font-size:21px;letter-spacing:-.02em}
+.brand span{color:var(--blue)}
+.top-note{margin-left:auto;color:var(--muted);font-size:14px;font-weight:600}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 70px}
+.hero{background:linear-gradient(135deg,#4255ff,#7b5cff 58%,#00b8d9);color:#fff;border-radius:28px;padding:38px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:54px solid rgba(255,255,255,.13);border-radius:50%;right:-110px;top:-150px}
+.hero h1{margin:0 0 12px;font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.03em;max-width:760px;position:relative;z-index:1}
+.hero p{margin:0;max-width:720px;line-height:1.65;color:rgba(255,255,255,.92);position:relative;z-index:1}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:12px 16px;min-width:132px}
+.stat b{display:block;font-size:24px}.stat small{opacity:.9;font-weight:600}
+.toolbar{display:grid;grid-template-columns:1fr 280px;gap:14px;margin:24px 0 16px}
+.field{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 16px;display:flex;align-items:center;gap:10px}
+.field input,.field select{width:100%;border:0;outline:0;background:transparent;padding:16px 0;color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:12px 18px;font-weight:800;transition:.18s}
+.tab:hover{transform:translateY(-1px);border-color:var(--blue)}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(66,85,255,.28)}
+.panel{display:none}.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.progress-row{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.progress{height:10px;background:#e3e7fb;border-radius:999px;overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#00b8d9);border-radius:999px;transition:width .3s}
+.flash-scene{perspective:1400px}
+.flashcard{height:min(460px,62vh);min-height:340px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.flashcard.flipped{transform:rotateX(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.face.back{transform:rotateX(180deg);background:#171b3d;color:#fff;border-color:#171b3d}
+.chip{display:inline-block;padding:7px 12px;border-radius:999px;background:#eef0ff;color:var(--blue);font-size:13px;font-weight:800;margin-bottom:22px}
+.back .chip{background:rgba(255,255,255,.14);color:#cdd4ff}
+.face h2{font-size:clamp(27px,4.4vw,44px);line-height:1.25;margin:0;letter-spacing:-.025em}
+.face .answer{font-size:clamp(21px,3.2vw,32px);line-height:1.5;font-weight:700}
+.face .hint{margin-top:20px;color:var(--muted);font-weight:600}
+.back .hint{color:#b9c0e8}
+.tap{position:absolute;bottom:22px;color:var(--muted);font-size:13px;font-weight:700}
+.back .tap{color:#aeb6df}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:13px 20px;font-weight:800;transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.good{background:#e7f8f1;border-color:#a9e5cb;color:#067a52}
+.btn.bad{background:#fff0f0;border-color:#ffc7c9;color:#c62f35}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.card-box{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px}
+.card-box h2{margin:0 0 8px;font-size:28px;letter-spacing:-.02em}
+.muted{color:var(--muted);line-height:1.65}
+.options{display:grid;gap:12px;margin-top:22px}
+.option{text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:17px 18px;line-height:1.55;font-weight:650;transition:.15s}
+.option:hover{border-color:var(--blue);background:#f7f8ff}
+.option.correct{border-color:var(--green);background:#eafaf3}
+.option.wrong{border-color:var(--red);background:#fff1f1}
+.feedback{margin-top:18px;padding:16px 18px;border-radius:16px;font-weight:750;line-height:1.6;display:none}
+.feedback.show{display:block}.feedback.ok{background:#eafaf3;color:#067a52}.feedback.no{background:#fff1f1;color:#b4232a}
+.test-q{padding:24px 0;border-bottom:1px solid var(--line)}
+.test-q:last-of-type{border-bottom:0}
+.test-q h3{margin:0 0 14px;line-height:1.5}
+.test-q label{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:9px 0;cursor:pointer;line-height:1.55;font-weight:600}
+.test-q label:has(input:checked){border-color:var(--blue);background:#f3f5ff}
+.test-q label.is-correct{border-color:var(--green);background:#eafaf3}
+.test-q label.is-wrong{border-color:var(--red);background:#fff1f1}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.tile{min-height:118px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;font-weight:750;line-height:1.45;text-align:center;transition:.15s}
+.tile:hover{border-color:var(--blue)}
+.tile.selected{border-color:var(--blue);background:#eef0ff;transform:scale(.98)}
+.tile.matched{border-color:var(--green);background:#eafaf3;color:#067a52;opacity:.72;pointer-events:none}
+.tile.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.library{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.lib-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;transition:.15s}
+.lib-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.lib-card b{display:block;line-height:1.45;margin:8px 0}
+.lib-card span{color:var(--muted);line-height:1.6;font-size:14px}
+.known-dot{float:right;font-size:13px;font-weight:900;color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.form-grid label{font-weight:800;font-size:14px}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:14px;outline:0;background:#fff}
+.form-grid textarea{min-height:120px;resize:vertical;line-height:1.6}
+.full{grid-column:1/-1}
+.notice{background:#fff8e6;border:1px solid #ffe1a1;color:#7a5200;border-radius:16px;padding:16px 18px;line-height:1.65;font-weight:600;margin-top:20px}
+footer{color:var(--muted);text-align:center;line-height:1.7;padding:10px 20px 36px;font-size:14px}
+@media(max-width:760px){
+  .top-note{display:none}.hero{padding:28px 22px}.toolbar{grid-template-columns:1fr}
+  .face{padding:28px 20px}.library,.form-grid{grid-template-columns:1fr}
+  .match-grid{grid-template-columns:repeat(2,1fr)}.card-box{padding:22px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tab{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="logo">H</div><div class="brand">Học<span>Thẻ</span></div>
+  <div class="top-note">Thẻ ghi nhớ · Học · Kiểm tra · Ghép cặp</div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Kinh tế chính trị Mác–Lênin</h1>
+    <p>Bộ thẻ ôn tập viết lại theo các chủ đề trọng tâm: hàng hóa, giá trị thặng dư, tư bản, độc quyền, kinh tế thị trường định hướng xã hội chủ nghĩa, công nghiệp hóa và hội nhập.</p>
+    <div class="stats">
+      <div class="stat"><b id="statCards">0</b><small>thẻ học</small></div>
+      <div class="stat"><b id="statChapters">0</b><small>chủ đề</small></div>
+      <div class="stat"><b id="statKnown">0</b><small>đã thuộc</small></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <label class="field">⌕ <input id="search" type="search" placeholder="Tìm khái niệm, ví dụ: giá trị thặng dư"></label>
+    <label class="field"><select id="chapterFilter"><option value="">Tất cả chủ đề</option></select></label>
+  </div>
+
+  <nav class="tabs" aria-label="Chế độ học">
+    <button class="tab active" data-mode="flash">Thẻ ghi nhớ</button>
+    <button class="tab" data-mode="learn">Học</button>
+    <button class="tab" data-mode="test">Kiểm tra</button>
+    <button class="tab" data-mode="match">Ghép cặp</button>
+    <button class="tab" data-mode="library">Danh sách thẻ</button>
+    <button class="tab" data-mode="add">Thêm thẻ của anh</button>
+  </nav>
+
+  <section class="panel active" id="panel-flash">
+    <div class="progress-row"><span id="flashCounter"></span><span id="flashKnown"></span></div>
+    <div class="progress"><i id="flashProgress"></i></div>
+    <div class="flash-scene">
+      <article class="flashcard" id="flashcard" tabindex="0" aria-label="Thẻ ghi nhớ, bấm để lật">
+        <div class="face front"><span class="chip" id="frontChapter"></span><h2 id="frontText"></h2><div class="tap">Bấm vào thẻ hoặc phím Space để xem đáp án</div></div>
+        <div class="face back"><span class="chip">Đáp án</span><div class="answer" id="backText"></div><div class="hint" id="hintText"></div><div class="tap">Bấm để lật lại</div></div>
+      </article>
+    </div>
+    <div class="actions">
+      <button class="btn" id="prevBtn">← Thẻ trước</button>
+      <button class="btn bad" id="unknownBtn">Chưa thuộc</button>
+      <button class="btn good" id="knownBtn">Đã thuộc ✓</button>
+      <button class="btn" id="shuffleBtn">Trộn thẻ</button>
+      <button class="btn primary" id="nextBtn">Thẻ tiếp →</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-learn">
+    <div class="card-box">
+      <h2>Chế độ Học</h2>
+      <p class="muted">Chọn đáp án đúng. Câu trả lời sai sẽ được gom lại để ôn tiếp ở cuối lượt.</p>
+      <div class="progress-row"><span id="learnCounter">Chưa bắt đầu</span><span id="learnScore"></span></div>
+      <div class="progress"><i id="learnProgress"></i></div>
+      <h3 id="learnQuestion" style="font-size:24px;line-height:1.45"></h3>
+      <div class="options" id="learnOptions"></div>
+      <div class="feedback" id="learnFeedback"></div>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn primary" id="learnStart">Bắt đầu học</button>
+        <button class="btn" id="learnNext" disabled>Câu tiếp →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-test">
+    <div class="card-box">
+      <h2>Kiểm tra</h2>
+      <p class="muted">Làm bài theo số câu anh chọn, nộp bài để xem điểm và rà lại câu sai.</p>
+      <div class="actions" style="justify-content:flex-start;margin:18px 0">
+        <select id="testSize" class="btn" aria-label="Số câu kiểm tra">
+          <option value="10">10 câu</option><option value="20" selected>20 câu</option><option value="30">30 câu</option>
+        </select>
+        <button class="btn primary" id="testStart">Tạo đề kiểm tra</button>
+        <span class="muted" id="testTimer"></span>
+      </div>
+      <div id="testBody"></div>
+      <div class="feedback" id="testResult"></div>
+      <div class="actions" style="justify-content:flex-start"><button class="btn primary" id="testSubmit" disabled>Nộp bài</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-match">
+    <div class="card-box">
+      <h2>Ghép cặp</h2>
+      <p class="muted">Ghép khái niệm với định nghĩa đúng. Hoàn thành 6 cặp càng nhanh càng tốt.</p>
+      <div class="progress-row"><span id="matchStatus">Chưa bắt đầu</span><span id="matchTimer"></span></div>
+      <div class="match-grid" id="matchGrid"></div>
+      <div class="actions" style="justify-content:flex-start"><button class="btn primary" id="matchStart">Bắt đầu ghép cặp</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-library">
+    <div class="library" id="library"></div>
+  </section>
+
+  <section class="panel" id="panel-add">
+    <div class="card-box">
+      <h2>Thêm thẻ của anh</h2>
+      <p class="muted">Thẻ anh thêm được lưu ngay trên trình duyệt này. Khi anh gửi tài liệu mới, em có thể soạn thêm bộ thẻ và cập nhật lên website.</p>
+      <form id="addForm" class="form-grid">
+        <label>Mặt trước<input id="newFront" required placeholder="Ví dụ: Tư bản bất biến là gì?"></label>
+        <label>Chủ đề<input id="newChapter" value="Thẻ của anh"></label>
+        <label class="full">Mặt sau<textarea id="newBack" required placeholder="Đáp án hoặc định nghĩa"></textarea></label>
+        <div class="full"><button class="btn primary" type="submit">Thêm thẻ</button></div>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line);margin:30px 0">
+      <h2>Nhập nhiều thẻ một lúc</h2>
+      <p class="muted">Mỗi dòng một thẻ theo mẫu: <b>Mặt trước | Mặt sau</b></p>
+      <div class="form-grid">
+        <label class="full">Danh sách thẻ<textarea id="importText" placeholder="Hàng hóa là gì? | Sản phẩm của lao động được sản xuất để trao đổi&#10;Giá cả là gì? | Biểu hiện bằng tiền của giá trị hàng hóa"></textarea></label>
+        <div class="full actions" style="justify-content:flex-start;margin-top:0">
+          <button class="btn primary" id="importBtn">Nhập thẻ</button>
+          <button class="btn" id="exportBtn">Tải bộ thẻ JSON</button>
+          <button class="btn bad" id="resetBtn">Xóa thẻ tự thêm & tiến độ</button>
+        </div>
+      </div>
+      <div class="notice">Bộ thẻ mặc định được viết lại để ôn khái niệm trọng tâm, không sao chép nguyên văn ngân hàng câu hỏi trong tài liệu anh gửi.</div>
+    </div>
+  </section>
+</main>
+<footer>Học Thẻ — website tĩnh miễn phí trên GitHub Pages. Tiến độ học lưu trên trình duyệt của anh.</footer>
+
+<script>
+const BASE_CARDS = [
+["1 · Hàng hóa, tiền và thị trường","Điều kiện để sản xuất hàng hóa ra đời là gì?","Phân công lao động xã hội và sự tách biệt tương đối về kinh tế giữa các chủ thể sản xuất.","Có chuyên môn hóa + các chủ thể độc lập trao đổi với nhau."],
+["1 · Hàng hóa, tiền và thị trường","Hàng hóa là gì?","Sản phẩm của lao động, có ích cho con người và được sản xuất ra để trao đổi, mua bán.","Ba dấu hiệu: sản phẩm lao động, có ích, để trao đổi."],
+["1 · Hàng hóa, tiền và thị trường","Giá trị sử dụng của hàng hóa là gì?","Công dụng của hàng hóa trong việc thỏa mãn một nhu cầu nào đó của người sử dụng.","Trả lời câu hỏi: dùng để làm gì?"],
+["1 · Hàng hóa, tiền và thị trường","Giá trị của hàng hóa là gì?","Lao động xã hội của người sản xuất kết tinh trong hàng hóa; là cơ sở để các hàng hóa trao đổi với nhau.","Ẩn sau quan hệ trao đổi là quan hệ lao động."],
+["1 · Hàng hóa, tiền và thị trường","Lao động cụ thể tạo ra gì?","Lao động cụ thể, dưới hình thức nghề nghiệp nhất định, tạo ra giá trị sử dụng của hàng hóa.","Thợ mộc, thợ may, lập trình viên là các lao động cụ thể khác nhau."],
+["1 · Hàng hóa, tiền và thị trường","Lao động trừu tượng tạo ra gì?","Lao động trừu tượng là sự hao phí sức lao động nói chung của con người và tạo ra giá trị của hàng hóa.","Gạt bỏ hình thức nghề nghiệp cụ thể."],
+["1 · Hàng hóa, tiền và thị trường","Lượng giá trị hàng hóa được đo bằng gì?","Bằng thời gian lao động xã hội cần thiết để sản xuất hàng hóa trong điều kiện bình thường của xã hội.","Không lấy thời gian cá biệt của từng người sản xuất."],
+["1 · Hàng hóa, tiền và thị trường","Tăng năng suất lao động ảnh hưởng thế nào đến giá trị một đơn vị hàng hóa?","Năng suất tăng làm giảm thời gian lao động cần thiết cho một sản phẩm, nên giá trị một đơn vị hàng hóa giảm.","Tổng giá trị tạo ra trong cùng thời gian thường không đổi nếu các điều kiện khác giữ nguyên."],
+["1 · Hàng hóa, tiền và thị trường","Tăng cường độ lao động khác tăng năng suất ở điểm nào?","Cường độ tăng làm hao phí lao động trong một đơn vị thời gian nhiều hơn; giá trị một đơn vị hàng hóa không đổi, nhưng tổng giá trị tạo ra tăng.","Năng suất: làm khéo hơn. Cường độ: làm căng hơn."],
+["1 · Hàng hóa, tiền và thị trường","Giá cả hàng hóa là gì?","Hình thức biểu hiện bằng tiền của giá trị hàng hóa.","Giá cả có thể lệch khỏi giá trị do cung – cầu."],
+["1 · Hàng hóa, tiền và thị trường","Chức năng cơ bản nhất của tiền là gì?","Thước đo giá trị: tiền dùng để biểu hiện và đo lường giá trị của các hàng hóa khác.","Ngoài ra tiền còn là phương tiện lưu thông, thanh toán và cất trữ."],
+["1 · Hàng hóa, tiền và thị trường","Nội dung cốt lõi của quy luật giá trị là gì?","Sản xuất và trao đổi hàng hóa phải căn cứ vào hao phí lao động xã hội cần thiết, tức căn cứ vào giá trị của hàng hóa.","Giá cả xoay quanh giá trị dưới tác động của cung – cầu."],
+["1 · Hàng hóa, tiền và thị trường","Khi cung lớn hơn cầu, giá cả thường biến động thế nào?","Giá cả có xu hướng giảm xuống dưới giá trị để kích thích cầu và thu hẹp cung.","Cung < cầu thì giá thường tăng."],
+["1 · Hàng hóa, tiền và thị trường","Thị trường hiểu theo nghĩa rộng là gì?","Tổng hòa các quan hệ kinh tế gắn với trao đổi, mua bán hàng hóa trong xã hội.","Không chỉ là một địa điểm mua bán."],
+["1 · Hàng hóa, tiền và thị trường","Các chủ thể chính của thị trường gồm những ai?","Người sản xuất, người tiêu dùng, các lực lượng trung gian và Nhà nước.","Nhà nước vừa quản lý, vừa có thể tham gia thị trường."],
+
+["2 · Sức lao động và giá trị thặng dư","Điều kiện để sức lao động trở thành hàng hóa là gì?","Người lao động tự do về thân thể nhưng không có tư liệu sản xuất, nên phải bán sức lao động để sống.","Hai điều kiện phải đi cùng nhau."],
+["2 · Sức lao động và giá trị thặng dư","Giá trị hàng hóa sức lao động được xác định thế nào?","Bằng giá trị các tư liệu sinh hoạt cần thiết để tái sản xuất sức lao động của người lao động và gia đình họ, gồm cả yếu tố lịch sử – tinh thần.","Tiền công là biểu hiện bằng tiền của giá trị này."],
+["2 · Sức lao động và giá trị thặng dư","Vì sao sức lao động là hàng hóa đặc biệt?","Khi được sử dụng, sức lao động tạo ra giá trị mới lớn hơn giá trị bản thân nó; phần dôi ra là giá trị thặng dư.","Đây là chìa khóa giải thích nguồn gốc giá trị thặng dư."],
+["2 · Sức lao động và giá trị thặng dư","Giá trị thặng dư là gì?","Phần giá trị mới dôi ra ngoài giá trị sức lao động, do lao động thặng dư của người làm thuê tạo ra và bị nhà tư bản chiếm hữu.","Ký hiệu thường dùng: m."],
+["2 · Sức lao động và giá trị thặng dư","Tư bản bất biến là gì?","Bộ phận tư bản tồn tại dưới hình thái tư liệu sản xuất; giá trị của nó được chuyển vào sản phẩm chứ không tự tăng lên trong sản xuất.","Ký hiệu c."],
+["2 · Sức lao động và giá trị thặng dư","Tư bản khả biến là gì?","Bộ phận tư bản dùng để mua sức lao động; trong sản xuất nó tạo ra giá trị mới lớn hơn bản thân, tức làm tăng giá trị.","Ký hiệu v."],
+["2 · Sức lao động và giá trị thặng dư","Căn cứ phân chia tư bản thành bất biến và khả biến là gì?","Căn cứ vào vai trò khác nhau của từng bộ phận trong việc tạo ra giá trị thặng dư.","Không căn cứ vào tốc độ chu chuyển."],
+["2 · Sức lao động và giá trị thặng dư","Tỷ suất giá trị thặng dư m′ phản ánh điều gì?","Trình độ bóc lột sức lao động: m′ = m / v × 100%.","So sánh lao động thặng dư với lao động tất yếu."],
+["2 · Sức lao động và giá trị thặng dư","Khối lượng giá trị thặng dư phản ánh điều gì?","Quy mô bóc lột: M = m′ × V, trong đó V là tổng tư bản khả biến được sử dụng.","m′ nói trình độ, M nói quy mô."],
+["2 · Sức lao động và giá trị thặng dư","Sản xuất giá trị thặng dư tuyệt đối được thực hiện bằng cách nào?","Kéo dài ngày lao động vượt quá thời gian lao động tất yếu, trong khi giá trị sức lao động không đổi.","Làm lâu hơn."],
+["2 · Sức lao động và giá trị thặng dư","Sản xuất giá trị thặng dư tương đối được thực hiện bằng cách nào?","Rút ngắn thời gian lao động tất yếu nhờ tăng năng suất lao động xã hội, trong khi độ dài ngày lao động không đổi.","Làm cho phần tất yếu ngắn lại."],
+["2 · Sức lao động và giá trị thặng dư","Giá trị thặng dư siêu ngạch xuất hiện khi nào?","Khi một doanh nghiệp có năng suất cá biệt cao hơn mức xã hội, giá trị cá biệt thấp hơn giá trị xã hội của hàng hóa.","Là động lực cải tiến kỹ thuật của từng doanh nghiệp."],
+["2 · Sức lao động và giá trị thặng dư","Tiền công trong chủ nghĩa tư bản là gì?","Biểu hiện bằng tiền của giá trị hàng hóa sức lao động.","Không phải giá cả của toàn bộ lao động đã bỏ ra."],
+["2 · Sức lao động và giá trị thặng dư","Tư bản là gì?","Giá trị vận động nhằm tự tăng lên bằng cách mang lại giá trị thặng dư.","Tư bản là quan hệ xã hội, không chỉ là tiền hay máy móc."],
+["2 · Sức lao động và giá trị thặng dư","Tiền tệ biến thành tư bản khi nào?","Khi tiền được dùng để mua sức lao động và tư liệu sản xuất nhằm sản xuất giá trị thặng dư.","Điểm quyết định là sức lao động thành hàng hóa."],
+
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Chi phí sản xuất tư bản chủ nghĩa gồm những gì?","Chi phí sản xuất k = c + v, tức phần tư bản bất biến và khả biến đã tiêu dùng để sản xuất hàng hóa.","Chưa gồm giá trị thặng dư m."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Lợi nhuận là gì?","Hình thức biểu hiện của giá trị thặng dư khi nó được so sánh với toàn bộ tư bản ứng trước.","Ký hiệu p; trên bề mặt p che giấu nguồn gốc m."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Tỷ suất lợi nhuận p′ được tính thế nào?","p′ = p / (c + v) × 100%; nó phản ánh mức doanh lợi của tư bản ứng trước.","Mẫu số là toàn bộ tư bản ứng trước."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Nhân tố nào ảnh hưởng đến tỷ suất lợi nhuận?","Tỷ suất giá trị thặng dư, cấu tạo hữu cơ của tư bản, tốc độ chu chuyển và việc tiết kiệm tư bản bất biến.","p′ thường nhỏ hơn m′ vì mẫu số lớn hơn."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Cạnh tranh trong nội bộ ngành dẫn đến hình thành gì?","Hình thành giá trị thị trường (giá trị xã hội) của hàng hóa trong ngành đó.","Các doanh nghiệp cùng ngành cạnh tranh về năng suất và giá."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Cạnh tranh giữa các ngành dẫn đến điều gì?","Tư bản di chuyển sang ngành có tỷ suất lợi nhuận cao, làm hình thành tỷ suất lợi nhuận bình quân.","Tư bản bằng nhau có xu hướng thu lợi nhuận bằng nhau."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Lợi nhuận bình quân là gì?","Lợi nhuận mà các tư bản có quy mô bằng nhau thu được như nhau khi đầu tư vào các ngành khác nhau, sau quá trình bình quân hóa.","Ký hiệu thường dùng: p̄."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Giá cả sản xuất được xác định thế nào?","Giá cả sản xuất = chi phí sản xuất + lợi nhuận bình quân (k + p̄).","Là hình thức chuyển hóa của giá trị ở giai đoạn cạnh tranh giữa các ngành."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Cấu tạo hữu cơ của tư bản là gì?","Tỷ lệ c/v phản ánh trình độ trang bị kỹ thuật: lượng tư liệu sản xuất mà một lượng sức lao động sử dụng.","c/v tăng thường gắn với cơ giới hóa."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Bản chất của tích lũy tư bản là gì?","Tư bản hóa giá trị thặng dư: biến một phần m thành tư bản phụ thêm để mở rộng sản xuất.","Không tiêu dùng hết m."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Tích tụ tư bản khác tập trung tư bản thế nào?","Tích tụ là mở rộng tư bản bằng giá trị thặng dư của chính doanh nghiệp; tập trung là hợp nhất các tư bản cá biệt sẵn có.","Tích tụ làm tăng tư bản xã hội, tập trung chủ yếu đổi quy mô từng tư bản."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Nhân tố nào làm tăng quy mô tích lũy?","Tỷ suất giá trị thặng dư cao, năng suất lao động tăng, sử dụng hiệu quả máy móc và quy mô tư bản ứng trước lớn.","Càng nhiều m và càng tiết kiệm c, tích lũy càng lớn."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Tác động tích cực của cạnh tranh là gì?","Thúc đẩy cải tiến kỹ thuật, nâng cao năng suất, phân bổ nguồn lực linh hoạt và đáp ứng nhu cầu xã hội tốt hơn.","Mặt trái là cạnh tranh không lành mạnh và lãng phí."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Mục đích cạnh tranh giữa các ngành là gì?","Tìm nơi đầu tư có lợi nhất để thu tỷ suất lợi nhuận cao hơn.","Tư bản luôn chảy về nơi sinh lời cao."],
+["3 · Lợi nhuận, cạnh tranh và tích lũy","Khi cung bằng cầu, quan hệ giữa lợi nhuận và giá trị thặng dư thế nào?","Về lượng, lợi nhuận bằng giá trị thặng dư (p = m), dù hình thức biểu hiện khác nhau.","Cung – cầu lệch nhau làm p lệch khỏi m."],
+
+["4 · Chu chuyển và các hình thức tư bản","Tuần hoàn của tư bản là gì?","Sự vận động liên tục của tư bản qua các hình thái tiền tệ, sản xuất và hàng hóa để trở về hình thái ban đầu với giá trị lớn hơn.","T – H … sản xuất … H′ – T′."],
+["4 · Chu chuyển và các hình thức tư bản","Điều kiện để tuần hoàn tư bản diễn ra bình thường là gì?","Ba hình thức tư bản phải cùng tồn tại và chuyển hóa liên tục qua ba giai đoạn của tuần hoàn.","Đứt một khâu là sản xuất đình trệ."],
+["4 · Chu chuyển và các hình thức tư bản","Thời gian chu chuyển của tư bản gồm những gì?","Thời gian sản xuất cộng với thời gian lưu thông.","Chu chuyển càng nhanh, tư bản quay vòng càng nhiều."],
+["4 · Chu chuyển và các hình thức tư bản","Tư bản cố định là gì?","Bộ phận tư bản sản xuất tồn tại dưới hình thái tư liệu lao động như máy móc, nhà xưởng; giá trị chuyển dần vào sản phẩm qua nhiều chu kỳ.","Chuyển giá trị từng phần."],
+["4 · Chu chuyển và các hình thức tư bản","Tư bản lưu động là gì?","Bộ phận tư bản tồn tại dưới hình thái sức lao động và đối tượng lao động; giá trị chuyển toàn bộ vào sản phẩm trong một chu kỳ.","Nguyên vật liệu và tiền công thuộc nhóm này."],
+["4 · Chu chuyển và các hình thức tư bản","Căn cứ phân chia tư bản cố định và lưu động là gì?","Căn cứ vào phương thức chuyển giá trị của chúng vào sản phẩm.","Khác với căn cứ chia c và v."],
+["4 · Chu chuyển và các hình thức tư bản","Hao mòn hữu hình của tư bản cố định do đâu?","Do sử dụng trong sản xuất và tác động của tự nhiên làm máy móc, thiết bị giảm giá trị sử dụng và giá trị.","Hao mòn vô hình do tiến bộ kỹ thuật."],
+["4 · Chu chuyển và các hình thức tư bản","Quỹ khấu hao dùng để làm gì?","Tích lũy dần phần giá trị tư bản cố định đã chuyển vào sản phẩm để khôi phục, thay thế tư bản cố định khi hết thời gian sử dụng.","Là nguồn tái đầu tư thiết bị."],
+["4 · Chu chuyển và các hình thức tư bản","Nguồn gốc lợi nhuận thương nghiệp là gì?","Một phần giá trị thặng dư tạo ra trong sản xuất mà tư bản sản xuất nhường cho tư bản thương nghiệp để đảm nhiệm khâu lưu thông.","Thương nghiệp không tự tạo ra m trong lưu thông thuần túy."],
+["4 · Chu chuyển và các hình thức tư bản","Tư bản cho vay là gì?","Tư bản tiền tệ tạm thời nhàn rỗi được đưa cho người khác sử dụng trong một thời gian để thu lợi tức.","Tiền sinh tiền qua quan hệ vay mượn."],
+["4 · Chu chuyển và các hình thức tư bản","Nguồn gốc của lợi tức là gì?","Một phần của giá trị thặng dư tạo ra trong sản xuất, được người đi vay trả cho chủ tư bản cho vay.","Lợi tức là một hình thức phân chia m."],
+["4 · Chu chuyển và các hình thức tư bản","Địa tô tư bản chủ nghĩa là gì?","Phần giá trị thặng dư trong nông nghiệp mà nhà tư bản kinh doanh nông nghiệp phải nộp cho địa chủ để được quyền sử dụng ruộng đất.","Địa tô là một hình thức biểu hiện của m."],
+["4 · Chu chuyển và các hình thức tư bản","Địa tô chênh lệch I gắn với điều kiện nào?","Gắn với ruộng đất có độ màu mỡ tự nhiên cao hoặc vị trí thuận lợi hơn đất xấu nhất đang canh tác.","Ưu thế tự nhiên sẵn có."],
+["4 · Chu chuyển và các hình thức tư bản","Địa tô chênh lệch II gắn với điều kiện nào?","Gắn với đầu tư thêm tư bản để thâm canh trên cùng một diện tích, làm tăng năng suất và tạo lợi nhuận siêu ngạch.","Ưu thế do đầu tư thêm."],
+["4 · Chu chuyển và các hình thức tư bản","Địa tô tuyệt đối là gì?","Địa tô thu được trên mọi mảnh đất cho thuê, kể cả đất xấu nhất, do chế độ tư hữu ruộng đất ngăn cản tự do đầu tư tư bản vào nông nghiệp.","Có đất cho thuê là phải nộp tô."],
+
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Tổ chức độc quyền hình thành theo quy luật nào?","Cạnh tranh tự do thúc đẩy tích tụ và tập trung sản xuất; khi tập trung đạt trình độ nhất định sẽ sinh ra độc quyền.","Độc quyền sinh ra từ cạnh tranh."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Tư bản tài chính là gì?","Sự dung hợp giữa tư bản độc quyền ngân hàng và tư bản độc quyền công nghiệp.","Ngân hàng và công nghiệp lớn gắn chặt với nhau."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Xuất khẩu tư bản là gì?","Đưa tư bản ra nước ngoài để cho vay hoặc đầu tư kinh doanh nhằm thu giá trị thặng dư, lợi nhuận ở nước ngoài.","Khác xuất khẩu hàng hóa là bán hàng ra nước ngoài."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Xuất khẩu tư bản là đặc điểm của giai đoạn nào?","Là đặc điểm kinh tế nổi bật của chủ nghĩa tư bản độc quyền.","Ở giai đoạn tự do cạnh tranh, xuất khẩu hàng hóa là chủ yếu."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Phân chia thế giới về kinh tế giữa các tổ chức độc quyền là gì?","Sự thỏa thuận phân chia thị trường tiêu thụ, nguồn nguyên liệu và nơi đầu tư giữa các liên minh độc quyền quốc tế.","Phân chia theo sức mạnh tư bản."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Độc quyền nhà nước biểu hiện qua những mặt nào?","Kết hợp nhân sự giữa tổ chức độc quyền và nhà nước, sở hữu nhà nước phát triển, và nhà nước điều tiết kinh tế phục vụ lợi ích của tư bản độc quyền.","Ba biểu hiện đi cùng nhau."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Độc quyền có xóa bỏ cạnh tranh không?","Không. Độc quyền làm cạnh tranh gay gắt và đa dạng hơn: trong nội bộ độc quyền, giữa các độc quyền và với doanh nghiệp ngoài độc quyền.","Độc quyền và cạnh tranh cùng tồn tại."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Mâu thuẫn cơ bản của chủ nghĩa tư bản là gì?","Mâu thuẫn giữa tính chất xã hội hóa ngày càng cao của sản xuất với chế độ chiếm hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất.","Sản xuất xã hội hóa nhưng chiếm hữu tư nhân."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Đặc điểm nổi bật của sản xuất tư bản chủ nghĩa là gì?","Sản xuất vì lợi nhuận và giá trị thặng dư, không phải trực tiếp vì nhu cầu xã hội.","Mục đích là T′ lớn hơn T."],
+["5 · Độc quyền và chủ nghĩa tư bản hiện đại","Các hình thức biểu hiện của giá trị thặng dư gồm những gì?","Lợi nhuận, lợi tức và địa tô.","Ba hình thức phân chia m trong nền kinh tế thị trường."],
+
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là gì?","Nền kinh tế vận hành theo quy luật thị trường, có sự quản lý của Nhà nước do Đảng lãnh đạo, hướng tới dân giàu, nước mạnh, dân chủ, công bằng, văn minh.","Thị trường + định hướng xã hội chủ nghĩa."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Đặc trưng riêng của kinh tế thị trường định hướng xã hội chủ nghĩa là gì?","Vừa có đầy đủ đặc trưng chung của kinh tế thị trường, vừa có đặc trưng riêng phù hợp điều kiện Việt Nam và mục tiêu xã hội chủ nghĩa.","Không sao chép nguyên mô hình nước khác."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Vai trò của Nhà nước trong kinh tế thị trường định hướng xã hội chủ nghĩa là gì?","Điều tiết, định hướng, hỗ trợ phát triển, khắc phục khuyết tật thị trường và bảo đảm công bằng xã hội.","Nhà nước không thay thế thị trường."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Vì sao phải hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa?","Vì thể chế còn chưa đồng bộ, chưa đầy đủ, hiệu lực và hiệu quả chưa cao; các yếu tố thị trường và loại thị trường chưa hoàn thiện.","Hoàn thiện thể chế để thị trường vận hành tốt hơn."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Lợi ích kinh tế có vai trò gì với các chủ thể?","Là động lực trực tiếp thúc đẩy chủ thể tham gia hoạt động kinh tế – xã hội và là cơ sở phát triển các lợi ích khác.","Hài hòa lợi ích là yêu cầu quản lý quan trọng."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Quan hệ giữa lực lượng sản xuất và quan hệ sản xuất là gì?","Quan hệ biện chứng: lực lượng sản xuất quyết định quan hệ sản xuất, đồng thời quan hệ sản xuất tác động trở lại lực lượng sản xuất.","Phù hợp thì thúc đẩy, lạc hậu thì kìm hãm."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Nhân loại đã trải qua mấy cuộc cách mạng công nghiệp?","Bốn cuộc cách mạng công nghiệp, từ cơ khí hóa bằng hơi nước đến công nghiệp 4.0 kết nối thực – ảo.","1: hơi nước, 2: điện, 3: tự động hóa, 4: số hóa thông minh."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Đặc trưng của cách mạng công nghiệp lần thứ tư là gì?","Liên kết thế giới thực và thế giới ảo bằng công nghệ số, dữ liệu lớn, trí tuệ nhân tạo và kết nối vạn vật để sản xuất thông minh, hiệu quả.","Cốt lõi là chuyển đổi số."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Công nghiệp hóa là gì?","Quá trình chuyển đổi nền sản xuất xã hội từ lao động thủ công sang lao động bằng máy móc, công nghệ hiện đại nhằm tạo năng suất lao động xã hội cao.","Gắn với hiện đại hóa."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Vì sao Việt Nam phải công nghiệp hóa, hiện đại hóa?","Đây là quy luật phổ biến của phát triển lực lượng sản xuất; với Việt Nam còn nhằm xây dựng cơ sở vật chất – kỹ thuật cho chủ nghĩa xã hội.","Đi tắt, đón đầu bằng khoa học – công nghệ."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Hội nhập kinh tế quốc tế là gì?","Quá trình quốc gia gắn kết nền kinh tế của mình với kinh tế thế giới, chia sẻ lợi ích và tuân thủ các chuẩn mực, cam kết quốc tế chung.","Vừa hợp tác vừa cạnh tranh."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Hội nhập kinh tế quốc tế tác động thế nào đến Việt Nam?","Có cả tác động tích cực và tiêu cực: mở rộng thị trường, thu hút vốn – công nghệ, nhưng cũng tăng cạnh tranh và rủi ro phụ thuộc.","Cần chủ động hội nhập và nâng sức cạnh tranh."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Thời kỳ quá độ lên chủ nghĩa xã hội là giai đoạn nào?","Giai đoạn chuyển biến từ xã hội tư bản chủ nghĩa (hoặc tiền tư bản) sang xã hội xã hội chủ nghĩa, với nhiều thành phần kinh tế cùng tồn tại.","Ở Việt Nam là quá độ bỏ qua chế độ tư bản chủ nghĩa."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Chủ nghĩa xã hội khoa học do ai đặt nền tảng?","C. Mác và Ph. Ăngghen là người sáng lập, đặt nền tảng lý luận cho chủ nghĩa xã hội khoa học.","Lênin phát triển trong điều kiện mới."],
+["6 · Việt Nam: thị trường, công nghiệp hóa, hội nhập","Nguyên lý cơ bản của kinh tế thị trường định hướng xã hội chủ nghĩa là gì?","Kết hợp vận hành theo cơ chế thị trường với vai trò quản lý, định hướng của Nhà nước dưới sự lãnh đạo của Đảng.","Thị trường phân bổ nguồn lực, Nhà nước định hướng phát triển."]
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const sample = (a,n) => shuffle(a).slice(0,n);
+
+let customCards = JSON.parse(localStorage.getItem("hocTheCustomV1") || "[]");
+let known = JSON.parse(localStorage.getItem("hocTheKnownV1") || "{}");
+let cards = [];
+let filtered = [];
+let flashIndex = 0;
+
+function buildCards(){
+  cards = BASE_CARDS.map((c,i)=>({id:"base-"+i,chapter:c[0],front:c[1],back:c[2],hint:c[3]||""}))
+    .concat(customCards.map((c,i)=>({id:"custom-"+i,chapter:c.chapter||"Thẻ của anh",front:c.front,back:c.back,hint:c.hint||""})));
+  const chapters = [...new Set(cards.map(c=>c.chapter))];
+  const select = $("#chapterFilter"), current = select.value;
+  select.innerHTML = '<option value="">Tất cả chủ đề</option>' + chapters.map(ch=>`<option value="${esc(ch)}">${esc(ch)}</option>`).join("");
+  select.value = chapters.includes(current) ? current : "";
+  $("#statCards").textContent = cards.length;
+  $("#statChapters").textContent = chapters.length;
+  applyFilter(false);
+}
+function applyFilter(resetIndex=true){
+  const q = $("#search").value.trim().toLowerCase();
+  const ch = $("#chapterFilter").value;
+  filtered = cards.filter(c => (!ch || c.chapter===ch) && (!q || (c.front+" "+c.back+" "+c.chapter).toLowerCase().includes(q)));
+  if(resetIndex) flashIndex = 0;
+  if(flashIndex >= filtered.length) flashIndex = Math.max(0, filtered.length-1);
+  renderFlash(); renderLibrary(); renderStats();
+}
+function renderStats(){
+  $("#statKnown").textContent = cards.filter(c=>known[c.id]).length;
+}
+function renderFlash(){
+  const card = filtered[flashIndex];
+  $("#flashcard").classList.remove("flipped");
+  if(!card){
+    $("#frontChapter").textContent="Không có thẻ"; $("#frontText").textContent="Không tìm thấy thẻ phù hợp";
+    $("#backText").textContent="Anh thử đổi từ khóa hoặc chủ đề nhé."; $("#hintText").textContent="";
+    $("#flashCounter").textContent="0 / 0"; $("#flashKnown").textContent=""; $("#flashProgress").style.width="0%"; return;
+  }
+  $("#frontChapter").textContent = card.chapter;
+  $("#frontText").textContent = card.front;
+  $("#backText").textContent = card.back;
+  $("#hintText").textContent = card.hint ? "Gợi nhớ: " + card.hint : "";
+  $("#flashCounter").textContent = `Thẻ ${flashIndex+1} / ${filtered.length}`;
+  $("#flashKnown").textContent = known[card.id] ? "Đã thuộc ✓" : "Chưa đánh dấu thuộc";
+  $("#flashProgress").style.width = ((flashIndex+1)/filtered.length*100) + "%";
+}
+function saveKnown(){ localStorage.setItem("hocTheKnownV1", JSON.stringify(known)); renderStats(); }
+function markKnown(value){
+  const card = filtered[flashIndex]; if(!card) return;
+  known[card.id] = value; saveKnown();
+  if(flashIndex < filtered.length-1) flashIndex++;
+  renderFlash(); renderLibrary();
+}
+$("#flashcard").addEventListener("click",()=>$("#flashcard").classList.toggle("flipped"));
+$("#nextBtn").onclick=()=>{ if(filtered.length){flashIndex=(flashIndex+1)%filtered.length;renderFlash();} };
+$("#prevBtn").onclick=()=>{ if(filtered.length){flashIndex=(flashIndex-1+filtered.length)%filtered.length;renderFlash();} };
+$("#shuffleBtn").onclick=()=>{ filtered=shuffle(filtered); flashIndex=0; renderFlash(); };
+$("#knownBtn").onclick=()=>markKnown(true);
+$("#unknownBtn").onclick=()=>markKnown(false);
+$("#search").addEventListener("input",()=>applyFilter());
+$("#chapterFilter").addEventListener("change",()=>applyFilter());
+document.addEventListener("keydown",e=>{
+  if(!$("#panel-flash").classList.contains("active")) return;
+  if(e.code==="Space"){e.preventDefault();$("#flashcard").classList.toggle("flipped");}
+  if(e.key==="ArrowRight") $("#nextBtn").click();
+  if(e.key==="ArrowLeft") $("#prevBtn").click();
+});
+
+function renderLibrary(){
+  $("#library").innerHTML = filtered.map((c,i)=>`
+    <button class="lib-card" data-index="${i}">
+      ${known[c.id]?'<span class="known-dot">Đã thuộc ✓</span>':''}
+      <span class="chip">${esc(c.chapter)}</span>
+      <b>${esc(c.front)}</b><span>${esc(c.back)}</span>
+    </button>`).join("") || '<p class="muted">Không có thẻ phù hợp.</p>';
+  $$(".lib-card").forEach(el=>el.onclick=()=>{
+    flashIndex = Number(el.dataset.index); renderFlash(); switchMode("flash");
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+
+function optionsFor(card){
+  const same = cards.filter(c=>c.id!==card.id && c.chapter===card.chapter);
+  const rest = cards.filter(c=>c.id!==card.id && c.chapter!==card.chapter);
+  const wrong = sample(same,3);
+  if(wrong.length<3) wrong.push(...sample(rest,3-wrong.length));
+  return shuffle([card,...wrong]);
+}
+
+/* Learn mode */
+let learnQueue=[], learnWrong=[], learnCurrent=null, learnDone=0, learnCorrect=0, learnTotal=0, learnAnswered=false;
+function startLearn(queue){
+  learnQueue = shuffle(queue && queue.length ? queue : (filtered.length?filtered:cards));
+  learnWrong=[]; learnDone=0; learnCorrect=0; learnTotal=learnQueue.length;
+  $("#learnStart").textContent="Học lại từ đầu";
+  nextLearn();
+}
+function nextLearn(){
+  learnAnswered=false;
+  $("#learnNext").disabled=true;
+  $("#learnFeedback").className="feedback";
+  if(!learnQueue.length){
+    $("#learnQuestion").textContent = learnWrong.length ? `Anh còn ${learnWrong.length} câu sai. Bấm nút dưới để ôn lại các câu này.` : "Hoàn thành lượt học. Anh làm rất tốt!";
+    $("#learnOptions").innerHTML="";
+    $("#learnCounter").textContent=`Đã học ${learnDone} / ${learnTotal}`;
+    $("#learnScore").textContent=`Đúng ${learnCorrect} câu`;
+    $("#learnProgress").style.width="100%";
+    const btn=$("#learnStart");
+    btn.textContent = learnWrong.length ? `Ôn lại ${learnWrong.length} câu sai` : "Học lượt mới";
+    btn.onclick = ()=>startLearn(learnWrong.length?learnWrong:null);
+    return;
+  }
+  learnCurrent = learnQueue.shift();
+  $("#learnQuestion").textContent = learnCurrent.front;
+  $("#learnCounter").textContent = `Câu ${learnDone+1} / ${learnTotal} · ${learnCurrent.chapter}`;
+  $("#learnScore").textContent = `Đúng ${learnCorrect}`;
+  $("#learnProgress").style.width = (learnDone/learnTotal*100)+"%";
+  $("#learnOptions").innerHTML = optionsFor(learnCurrent).map(c=>
+    `<button class="option" data-id="${c.id}">${esc(c.back)}</button>`).join("");
+  $$("#learnOptions .option").forEach(btn=>btn.onclick=()=>{
+    if(learnAnswered) return; learnAnswered=true; learnDone++;
+    const ok = btn.dataset.id===learnCurrent.id;
+    if(ok){learnCorrect++; known[learnCurrent.id]=true;}
+    else {learnWrong.push(learnCurrent); known[learnCurrent.id]=false;}
+    saveKnown(); renderLibrary();
+    $$("#learnOptions .option").forEach(b=>{
+      if(b.dataset.id===learnCurrent.id) b.classList.add("correct");
+      else if(b===btn) b.classList.add("wrong");
+      b.disabled=true;
+    });
+    const fb=$("#learnFeedback");
+    fb.className="feedback show "+(ok?"ok":"no");
+    fb.textContent = ok ? "Đúng rồi anh." : "Chưa đúng. Đáp án đúng đã được tô xanh để anh ghi nhớ.";
+    $("#learnScore").textContent=`Đúng ${learnCorrect} / ${learnDone}`;
+    $("#learnProgress").style.width=(learnDone/learnTotal*100)+"%";
+    $("#learnNext").disabled=false;
+  });
+}
+$("#learnStart").onclick=()=>startLearn();
+$("#learnNext").onclick=nextLearn;
+
+/* Test mode */
+let testCards=[], testStartTime=0, testTimerId=null;
+function startTest(){
+  const n = Math.min(Number($("#testSize").value), cards.length);
+  testCards = sample(filtered.length>=n?filtered:cards,n);
+  testStartTime = Date.now();
+  clearInterval(testTimerId);
+  testTimerId=setInterval(()=>{
+    const s=Math.floor((Date.now()-testStartTime)/1000);
+    $("#testTimer").textContent=`Thời gian: ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+  },500);
+  $("#testResult").className="feedback";
+  $("#testBody").innerHTML=testCards.map((card,i)=>`
+    <div class="test-q" data-card="${card.id}">
+      <h3>Câu ${i+1}. ${esc(card.front)}</h3>
+      ${optionsFor(card).map(opt=>`<label data-opt="${opt.id}"><input type="radio" name="q${i}" value="${opt.id}"><span>${esc(opt.back)}</span></label>`).join("")}
+    </div>`).join("");
+  $("#testSubmit").disabled=false;
+}
+$("#testStart").onclick=startTest;
+$("#testSubmit").onclick=()=>{
+  clearInterval(testTimerId);
+  let score=0;
+  $$(".test-q").forEach((box,i)=>{
+    const card=testCards[i];
+    const chosen=box.querySelector("input:checked");
+    if(chosen && chosen.value===card.id){score++; known[card.id]=true;}
+    else known[card.id]=false;
+    box.querySelectorAll("label").forEach(label=>{
+      if(label.dataset.opt===card.id) label.classList.add("is-correct");
+      else if(chosen && label.dataset.opt===chosen.value) label.classList.add("is-wrong");
+    });
+    box.querySelectorAll("input").forEach(x=>x.disabled=true);
+  });
+  saveKnown(); renderLibrary();
+  const pct=Math.round(score/testCards.length*100);
+  const fb=$("#testResult");
+  fb.className="feedback show "+(pct>=70?"ok":"no");
+  fb.textContent=`Kết quả: ${score}/${testCards.length} câu đúng (${pct}%). Câu sai đã được đánh dấu đỏ, đáp án đúng tô xanh.`;
+  $("#testSubmit").disabled=true;
+  fb.scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+/* Match mode */
+let matchSelected=null, matchDone=0, matchMoves=0, matchStartTime=0, matchTimerId=null;
+function startMatch(){
+  const chosen=sample(filtered.length>=6?filtered:cards,6);
+  const tiles=shuffle(chosen.flatMap(c=>[
+    {id:c.id,type:"front",text:c.front},{id:c.id,type:"back",text:c.back}
+  ]));
+  matchSelected=null; matchDone=0; matchMoves=0; matchStartTime=Date.now();
+  clearInterval(matchTimerId);
+  matchTimerId=setInterval(()=>{
+    const s=Math.floor((Date.now()-matchStartTime)/1000);
+    $("#matchTimer").textContent=`${s} giây · ${matchMoves} lượt chọn`;
+  },500);
+  $("#matchStatus").textContent="Đã ghép 0 / 6 cặp";
+  $("#matchGrid").innerHTML=tiles.map((t,i)=>`<button class="tile" data-id="${t.id}" data-type="${t.type}">${esc(t.text)}</button>`).join("");
+  $$(".tile").forEach(tile=>tile.onclick=()=>{
+    if(tile.classList.contains("matched") || tile===matchSelected) return;
+    if(!matchSelected){matchSelected=tile;tile.classList.add("selected");return;}
+    matchMoves++;
+    const first=matchSelected; matchSelected=null;
+    first.classList.remove("selected");
+    if(first.dataset.id===tile.dataset.id && first.dataset.type!==tile.dataset.type){
+      first.classList.add("matched"); tile.classList.add("matched"); matchDone++;
+      known[tile.dataset.id]=true; saveKnown(); renderLibrary();
+      $("#matchStatus").textContent=`Đã ghép ${matchDone} / 6 cặp`;
+      if(matchDone===6){
+        clearInterval(matchTimerId);
+        const s=Math.floor((Date.now()-matchStartTime)/1000);
+        $("#matchStatus").textContent=`Hoàn thành trong ${s} giây với ${matchMoves} lượt chọn. Xuất sắc anh!`;
+      }
+    } else {
+      [first,tile].forEach(t=>{t.classList.add("shake");setTimeout(()=>t.classList.remove("shake"),380);});
+    }
+  });
+}
+$("#matchStart").onclick=startMatch;
+
+/* Add / import */
+function saveCustom(){ localStorage.setItem("hocTheCustomV1",JSON.stringify(customCards)); buildCards(); }
+$("#addForm").onsubmit=e=>{
+  e.preventDefault();
+  customCards.push({front:$("#newFront").value.trim(),back:$("#newBack").value.trim(),chapter:$("#newChapter").value.trim()||"Thẻ của anh"});
+  saveCustom(); e.target.reset(); $("#newChapter").value="Thẻ của anh";
+  alert("Đã thêm thẻ. Anh qua mục Thẻ ghi nhớ hoặc Danh sách thẻ để học nhé.");
+};
+$("#importBtn").onclick=()=>{
+  const lines=$("#importText").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  let added=0;
+  lines.forEach(line=>{
+    const parts=line.split(/\t|\|/).map(x=>x.trim());
+    if(parts.length>=2 && parts[0] && parts[1]){
+      customCards.push({front:parts[0],back:parts.slice(1).join(" | "),chapter:"Thẻ của anh"}); added++;
+    }
+  });
+  if(added){saveCustom();$("#importText").value="";alert(`Đã nhập ${added} thẻ.`);}
+  else alert("Chưa nhập được thẻ nào. Anh kiểm tra mẫu: Mặt trước | Mặt sau");
+};
+$("#exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(cards.map(({chapter,front,back,hint})=>({chapter,front,back,hint})),null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="bo-the-hoc.json"; a.click();
+  URL.revokeObjectURL(a.href);
+};
+$("#resetBtn").onclick=()=>{
+  if(!confirm("Xóa toàn bộ thẻ anh tự thêm và tiến độ đã thuộc trên trình duyệt này?")) return;
+  customCards=[]; known={}; localStorage.removeItem("hocTheCustomV1"); localStorage.removeItem("hocTheKnownV1");
+  buildCards(); alert("Đã xóa xong.");
+};
+
+/* Tabs */
+function switchMode(mode){
+  $$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.mode===mode));
+  $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+mode));
+}
+$$(".tab").forEach(t=>t.onclick=()=>switchMode(t.dataset.mode));
+
+buildCards();
+</script>
+</body>
+</html>
