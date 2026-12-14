@@ -13,7 +13,7 @@ Website học bằng thẻ ghi nhớ miễn phí, chạy hoàn toàn bằng mộ
 
 ## Bộ thẻ mặc định
 
-85 thẻ thuộc 6 chủ đề, được viết lại để ôn các khái niệm trọng tâm của học phần Kinh tế chính trị Mác–Lênin. Bộ thẻ không sao chép nguyên văn ngân hàng câu hỏi từ tài liệu nguồn.
+182 thẻ thuộc 6 chủ đề, được viết lại để ôn các khái niệm trọng tâm của học phần Kinh tế chính trị Mác–Lênin. Bộ thẻ không sao chép nguyên văn ngân hàng câu hỏi từ tài liệu nguồn.
 
 ## Cập nhật nội dung
 
